@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>佑贝健康家 AI智慧健康系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            color: #495057;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+        }
+
+        .nav-tab:hover {
+            background: #e9ecef;
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 链接提取区域样式 */
+        .extract-section {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .extract-section h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .extract-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .extract-input-group input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid white;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .extract-input-group button {
+            padding: 12px 30px;
+            background: white;
+            color: #28a745;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .extract-input-group button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .extract-result {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .extract-result.show {
+            display: block;
+        }
+
+        .extract-result p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .extract-result strong {
+            color: #fff;
+        }
+
+        /* 输入页样式 */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #495057;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input:disabled {
+            background: #e9ecef;
+            cursor: not-allowed;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        /* 列表页样式 */
+        .user-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .user-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .user-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .user-card p {
+            margin: 8px 0;
+            opacity: 0.9;
+        }
+
+        .health-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .health-link {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .health-link:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .health-link h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .health-link a {
+            color: #495057;
+            text-decoration: none;
+            font-size: 14px;
+            word-break: break-all;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .health-link a:hover {
+            color: #667eea;
+        }
+
+        .health-link .note {
+            color: #6c757d;
+            font-size: 12px;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .date-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            padding: 10px;
+            background: #fff;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+        }
+
+        .date-selector label {
+            font-size: 13px;
+            color: #495057;
+            font-weight: bold;
+        }
+
+        .date-selector input[type="date"] {
+            padding: 6px 10px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .date-selector button {
+            padding: 6px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .date-selector button:hover {
+            background: #5568d3;
+        }
+
+        /* 详情页样式 */
+        .detail-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .detail-item label {
+            display: block;
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .detail-item .value {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .category-section {
+            margin-bottom: 30px;
+        }
+
+        .category-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        /* 统计页样式 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card .number {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .stat-card .label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .chart-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .chart-container h3 {
+            color: #495057;
+            margin-bottom: 20px;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .chart-bar .label {
+            width: 150px;
+            font-weight: bold;
+            color: #495057;
+        }
+
+        .chart-bar .bar {
+            flex: 1;
+            height: 30px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 5px;
+            position: relative;
+            margin: 0 15px;
+        }
+
+        .chart-bar .value {
+            color: #495057;
+            font-weight: bold;
+            min-width: 50px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state svg {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .search-box {
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tab {
+                font-size: 14px;
+                padding: 15px 10px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .extract-input-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 佑贝健康家 AI智慧健康系统</h1>
+            <p>智能健康监测与管理平台</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab(0)">📝 输入页</button>
+            <button class="nav-tab" onclick="switchTab(1)">📋 列表页</button>
+            <button class="nav-tab" onclick="switchTab(2)">👤 个人详情</button>
+            <button class="nav-tab" onclick="switchTab(3)">📊 数据统计</button>
+        </div>
+
+        <!-- 输入页 -->
+        <div class="tab-content active" id="tab-input">
+            <h2 style="margin-bottom: 30px; color: #495057;">用户信息录入</h2>
+            
+            <!-- 用户信息提取区域 -->
+            <div class="extract-section" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);">
+                <h3>📋 用户信息快速提取</h3>
+                <p style="font-size: 14px; margin-bottom: 15px; opacity: 0.9;">粘贴用户信息文本，自动提取姓名、城市、性别、年龄、首次佩戴日、型号、设备号</p>
+                <div class="extract-input-group">
+                    <input type="text" id="userInfoInput" placeholder="粘贴用户信息，例如：喵*	武侯区	女	34	2026-02-04 13:12:16	正常	M5	208932501091718">
+                    <button onclick="extractUserInfo()">🔍 提取信息</button>
+                </div>
+                <div class="extract-result" id="userInfoResult">
+                    <p>✅ <strong>姓名:</strong> <span id="extractedName"></span></p>
+                    <p>✅ <strong>城市:</strong> <span id="extractedCity"></span></p>
+                    <p>✅ <strong>性别:</strong> <span id="extractedGender"></span></p>
+                    <p>✅ <strong>年龄:</strong> <span id="extractedAge"></span></p>
+                    <p>✅ <strong>首次佩戴日:</strong> <span id="extractedFirstWear"></span></p>
+                    <p>✅ <strong>型号:</strong> <span id="extractedModel"></span></p>
+                    <p>✅ <strong>设备号:</strong> <span id="extractedDeviceNo"></span></p>
+                </div>
+            </div>
+
+            <!-- 链接提取区域 -->
+            <div class="extract-section">
+                <h3>🔗 健康链接ID提取</h3>
+                <p style="font-size: 14px; margin-bottom: 15px; opacity: 0.9;">粘贴健康监测链接，自动提取英文ID、编码ID和数字ID</p>
+                <div class="extract-input-group">
+                    <input type="text" id="urlInput" placeholder="粘贴链接，例如：https://app.iandun.com/health-report?wearUserId=KrNuJ0G3&date=2026-02-01&nickNameId=11258744&appUserId=41a6b835eb6&sign=1&timeType=0">
+                    <button onclick="extractIds()">🔍 提取ID</button>
+                </div>
+                <div class="extract-result" id="extractResult">
+                    <p>✅ <strong>英文ID (wearUserId):</strong> <span id="extractedEnglishId"></span></p>
+                    <p>✅ <strong>编码ID (appUserId):</strong> <span id="extractedCodeId"></span></p>
+                    <p>✅ <strong>数字ID (nickNameId):</strong> <span id="extractedNumberId"></span></p>
+                </div>
+            </div>
+
+            <form id="userForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>姓名 * <span style="color: #ff6b6b;">🤖 自动提取</span></label>
+                        <input type="text" id="name" placeholder="从用户信息自动提取" required readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>电话 *</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>性别 * <span style="color: #ff6b6b;">🤖 自动提取</span></label>
+                        <input type="text" id="gender" placeholder="从用户信息自动提取" required readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>年龄 * <span style="color: #ff6b6b;">🤖 自动提取</span></label>
+                        <input type="number" id="age" min="0" max="150" placeholder="从用户信息自动提取" required readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>城市 * <span style="color: #ff6b6b;">🤖 自动提取</span></label>
+                        <input type="text" id="city" placeholder="从用户信息自动提取" required readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>设备号 * <span style="color: #ff6b6b;">🤖 自动提取</span></label>
+                        <input type="text" id="deviceNo" placeholder="从用户信息自动提取" required readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>型号 * <span style="color: #ff6b6b;">🤖 自动提取</span></label>
+                        <input type="text" id="model" placeholder="从用户信息自动提取" required readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>首次佩戴日期 * <span style="color: #ff6b6b;">🤖 自动提取</span></label>
+                        <input type="text" id="firstWear" placeholder="从用户信息自动提取" required readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>英文ID (wearUserId) * <span style="color: #28a745;">🤖 自动提取</span></label>
+                        <input type="text" id="englishId" placeholder="从链接自动提取" required readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>编码ID (appUserId) * <span style="color: #28a745;">🤖 自动提取</span></label>
+                        <input type="text" id="codeId" placeholder="从链接自动提取" required readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>数字ID (nickNameId) * <span style="color: #28a745;">🤖 自动提取</span></label>
+                        <input type="text" id="numberId" placeholder="从链接自动提取" required readonly>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button type="submit" class="btn btn-primary">💾 保存用户信息</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">🔄 重置表单</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 列表页 -->
+        <div class="tab-content" id="tab-list">
+            <h2 style="margin-bottom: 20px; color: #495057;">用户列表</h2>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 搜索用户姓名、电话或设备号..." oninput="filterUsers()">
+            </div>
+            <div id="userList" class="user-cards"></div>
+        </div>
+
+        <!-- 个人详情页 -->
+        <div class="tab-content" id="tab-detail">
+            <div id="detailContent"></div>
+        </div>
+
+        <!-- 数据统计页 -->
+        <div class="tab-content" id="tab-stats">
+            <h2 style="margin-bottom: 30px; color: #495057;">数据统计分析</h2>
+            <div id="statsContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // 数据存储
+        let users = JSON.parse(localStorage.getItem('healthUsers')) || [];
+        let currentDetailUser = null;
+
+        // 提取用户信息的函数
+        function extractUserInfo() {
+            const text = document.getElementById('userInfoInput').value.trim();
+            const resultDiv = document.getElementById('userInfoResult');
+            
+            if (!text) {
+                alert('⚠️ 请输入用户信息文本！');
+                return;
+            }
+
+            try {
+                // 使用制表符或多个空格分割
+                const parts = text.split(/\t+|\s{2,}/).map(p => p.trim()).filter(p => p);
+                
+                if (parts.length < 8) {
+                    alert('❌ 数据格式错误！\n\n请确保包含8个字段（用制表符或多个空格分隔）：\n姓名	城市	性别	年龄	首次佩戴日	状态	型号	设备号\n\n示例：\n喵*	武侯区	女	34	2026-02-04 13:12:16	正常	M5	208932501091718');
+                    return;
+                }
+
+                // 按顺序提取字段
+                const name = parts[0];           // 姓名
+                const city = parts[1];           // 城市
+                const gender = parts[2];         // 性别
+                const age = parts[3];            // 年龄
+                const firstWear = parts[4];      // 首次佩戴日（可能包含时间）
+                // parts[5] 是状态字段，忽略
+                const model = parts[6];          // 型号
+                const deviceNo = parts[7];       // 设备号
+
+                // 处理首次佩戴日期（提取日期部分）
+                let firstWearDate = firstWear;
+                if (firstWear.includes(' ')) {
+                    firstWearDate = firstWear.split(' ')[0]; // 只保留日期部分
+                }
+
+                // 显示提取结果
+                document.getElementById('extractedName').textContent = name;
+                document.getElementById('extractedCity').textContent = city;
+                document.getElementById('extractedGender').textContent = gender;
+                document.getElementById('extractedAge').textContent = age;
+                document.getElementById('extractedFirstWear').textContent = firstWearDate;
+                document.getElementById('extractedModel').textContent = model;
+                document.getElementById('extractedDeviceNo').textContent = deviceNo;
+
+                // 自动填充到表单
+                document.getElementById('name').value = name;
+                document.getElementById('city').value = city;
+                document.getElementById('gender').value = gender;
+                document.getElementById('age').value = age;
+                document.getElementById('firstWear').value = firstWearDate;
+                document.getElementById('model').value = model;
+                document.getElementById('deviceNo').value = deviceNo;
+
+                resultDiv.classList.add('show');
+                
+                // 滚动到表单
+                setTimeout(() => {
+                    document.getElementById('userForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 500);
+
+            } catch (error) {
+                alert('❌ 解析失败！\n\n请确保数据格式正确：\n姓名	城市	性别	年龄	首次佩戴日	状态	型号	设备号\n\n示例：\n喵*	武侯区	女	34	2026-02-04 13:12:16	正常	M5	208932501091718');
+                console.error(error);
+            }
+        }
+
+        // 提取ID的函数
+        function extractIds() {
+            const url = document.getElementById('urlInput').value.trim();
+            const resultDiv = document.getElementById('extractResult');
+            
+            if (!url) {
+                alert('⚠️ 请输入链接！');
+                return;
+            }
+
+            try {
+                // 创建URL对象来解析参数
+                const urlObj = new URL(url);
+                const params = new URLSearchParams(urlObj.search);
+                
+                // 提取三个ID
+                const wearUserId = params.get('wearUserId');
+                const appUserId = params.get('appUserId');
+                const nickNameId = params.get('nickNameId');
+
+                if (!wearUserId && !appUserId && !nickNameId) {
+                    alert('❌ 链接中未找到任何ID参数！\n\n请确保链接包含以下参数之一：\n- wearUserId (英文ID)\n- appUserId (编码ID)\n- nickNameId (数字ID)');
+                    return;
+                }
+
+                // 显示提取结果
+                document.getElementById('extractedEnglishId').textContent = wearUserId || '未找到';
+                document.getElementById('extractedCodeId').textContent = appUserId || '未找到';
+                document.getElementById('extractedNumberId').textContent = nickNameId || '未找到';
+                
+                // 自动填充到表单
+                if (wearUserId) document.getElementById('englishId').value = wearUserId;
+                if (appUserId) document.getElementById('codeId').value = appUserId;
+                if (nickNameId) document.getElementById('numberId').value = nickNameId;
+
+                resultDiv.classList.add('show');
+                
+                // 滚动到表单
+                setTimeout(() => {
+                    document.getElementById('userForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 500);
+
+            } catch (error) {
+                alert('❌ 链接格式错误！\n\n请输入完整的URL链接，例如：\nhttps://app.iandun.com/health-report?wearUserId=KrNuJ0G3&date=2026-02-01&nickNameId=11258744&appUserId=41a6b835eb6&sign=1&timeType=0');
+            }
+        }
+
+        // 健康监测链接模板
+        const healthLinks = {
+            '每日健康': {
+                name: '每日健康报告',
+                url: 'https://app.iandun.com/health-report?wearUserId={englishId}&date={date}&nickNameId={numberId}&appUserId={codeId}&sign=1&timeType=0',
+                note: '选择日期查看对应的健康报告',
+                hasDatePicker: true
+            },
+            '慢病监控': {
+                name: '慢病监控',
+                url: 'https://app.iandun.com/chronic-disease?wearUserId={englishId}&appUserId={codeId}',
+                note: '头部可向右滑动选择慢病项'
+            },
+            '心脑梗': {
+                name: '心脑梗监测',
+                url: 'https://app.iandun.com/report/heart-brain?wearUserId={englishId}',
+                note: '可看30天动态曲线图'
+            },
+            '肿瘤风险': {
+                name: '肿瘤风险总览',
+                url: 'https://app.iandun.com/report/tumor-risk?wearUserId={englishId}&sign=1&date=2026-02-01&browse=1',
+                note: '可修改链接时间看任意日期'
+            },
+            '实时心率': {
+                name: '实时心率',
+                url: 'https://app.iandun.com/health-monitoring/hr?wearUserId={englishId}&appUserId={codeId}&sign=1&isInstation=true&timeType=0&browse=1',
+                note: '可选日、周、月趋势'
+            },
+            '实时血压': {
+                name: '实时血压',
+                url: 'https://app.iandun.com/health-monitoring/bp?wearUserId={englishId}&appUserId={codeId}&sign=1&isInstation=true&timeType=0&browse=1',
+                note: '可选日、周、月趋势'
+            },
+            '实时血氧': {
+                name: '实时血氧',
+                url: 'https://app.iandun.com/health-monitoring/bo?wearUserId={englishId}&appUserId={codeId}&sign=1&isInstation=true&timeType=0&browse=1',
+                note: '可选日、周、月趋势'
+            },
+            '实时血糖': {
+                name: '实时血糖',
+                url: 'https://app.iandun.com/health-monitoring/bs?wearUserId={englishId}&appUserId={codeId}&sign=1&isInstation=true&timeType=0&browse=1',
+                note: '可选日、周、月趋势'
+            },
+            '实时体温': {
+                name: '实时体温',
+                url: 'https://app.iandun.com/health-monitoring/temperature?wearUserId={englishId}&appUserId={codeId}&sign=1&isInstation=true&timeType=0&browse=1',
+                note: '可选日、周、月趋势'
+            },
+            '实时呼吸': {
+                name: '实时呼吸',
+                url: 'https://app.iandun.com/health-monitoring/bre?wearUserId={englishId}&appUserId={codeId}&sign=1&isInstation=true&timeType=0&browse=1',
+                note: '可选日、周、月趋势'
+            },
+            '运动健康': {
+                name: '运动健康',
+                url: 'https://app.iandun.com/health-management/exercise?wearUserId={englishId}&appUserId={codeId}&sign=1&isInstation=true&timeType=0&browse=1',
+                note: '可选日、周、月、年趋势'
+            },
+            '睡眠信息': {
+                name: '睡眠信息',
+                url: 'https://app.iandun.com/health-management/sleep?wearUserId={englishId}&appUserId={codeId}&sign=1&isInstation=true&timeType=0&browse=1',
+                note: '可选日、周、月趋势'
+            },
+            '周报': {
+                name: '周报',
+                url: 'https://app.iandun.com/iandun-system/dist/index.html#/reportweek?wearUserId={englishId}&reportType=1&proType=1&organDate=2026-01-25&reportId=e346db68faad11f0bb1108c0ebd4fd7a',
+                note: '一周数据报告（可修改链接日期看任意周）'
+            },
+            '月报': {
+                name: '月报',
+                url: 'https://app.iandun.com/iandun-system/dist/index.html#/reportweek?wearUserId={englishId}&reportType=2&proType=1&organDate=2025-12-31&reportId=f16ab1aee71911f0bb1108c0ebd4fd7a',
+                note: '全月健康报告'
+            },
+            '情绪压力': {
+                name: '情绪和压力',
+                url: 'https://app.iandun.com/health-management/pi?wearUserId={englishId}&appUserId={codeId}&sign=1&isInstation=true&timeType=0&browse=1',
+                note: '可选日、周、月趋势'
+            },
+            '血脂': {
+                name: '血脂',
+                url: 'https://app.iandun.com/health-monitoring/bf?wearUserId={englishId}&appUserId={codeId}&sign=1&isInstation=true&timeType=0&browse=1',
+                note: '可选日、周、月趋势'
+            },
+            '尿酸': {
+                name: '尿酸',
+                url: 'https://app.iandun.com/health-monitoring/ua?wearUserId={englishId}&appUserId={codeId}&sign=1&isInstation=true&timeType=0&browse=1',
+                note: '可选日、周、月趋势'
+            },
+            '血管硬化': {
+                name: '血管硬化',
+                url: 'https://app.iandun.com/health-monitoring/as?wearUserId={englishId}&appUserId={codeId}&sign=1&isInstation=true&timeType=0&browse=1',
+                note: '可选日、周、月趋势'
+            },
+            '骨密度': {
+                name: '骨密度',
+                url: 'https://app.iandun.com/health-monitoring/bmd?wearUserId={englishId}&appUserId={codeId}&sign=1&isInstation=true&timeType=0&browse=1',
+                note: '可选日、周、月趋势'
+            }
+        };
+
+        const tumorLinks = {
+            '肿瘤首页': 'https://app.iandun.com/report/tumor-risk?wearUserId={englishId}&sign=1&date=2026-02-01&browse=1',
+            '肝癌风险': 'https://app.iandun.com/report/tumor-risk-details?appUserId=&wearUserId={englishId}&sign=1&nameEn=liver_cancer_risk&typeSign=',
+            '肺癌风险': 'https://app.iandun.com/report/tumor-risk-details?appUserId=&wearUserId={englishId}&sign=1&nameEn=lung_cancer_risk&typeSign=',
+            '肾癌风险': 'https://app.iandun.com/report/tumor-risk-details?appUserId=&wearUserId={englishId}&sign=1&nameEn=kidney_cancer_risk&typeSign=',
+            '脾癌风险': 'https://app.iandun.com/report/tumor-risk-details?appUserId=&wearUserId={englishId}&sign=1&nameEn=spleen_cancer_risk&typeSign=',
+            '胆癌风险': 'https://app.iandun.com/report/tumor-risk-details?appUserId=&wearUserId={englishId}&sign=1&nameEn=gallbladder_cancer_risk&typeSign=',
+            '大肠癌风险': 'https://app.iandun.com/report/tumor-risk-details?appUserId=&wearUserId={englishId}&sign=1&nameEn=large_intestine_cancer_risk&typeSign=',
+            '小肠癌风险': 'https://app.iandun.com/report/tumor-risk-details?appUserId=&wearUserId={englishId}&sign=1&nameEn=small_intestine_cancer_risk&typeSign=',
+            '淋巴癌风险': 'https://app.iandun.com/report/tumor-risk-details?appUserId=&wearUserId={englishId}&sign=1&nameEn=lymph_cancer_risk&typeSign=',
+            '膀胱癌风险': 'https://app.iandun.com/report/tumor-risk-details?appUserId=&wearUserId={englishId}&sign=1&nameEn=bladder_cancer_risk&typeSign=',
+            '脊椎癌风险': 'https://app.iandun.com/report/tumor-risk-details?appUserId=&wearUserId={englishId}&sign=1&nameEn=vertebra_cancer_risk&typeSign=',
+            '胃癌风险': 'https://app.iandun.com/report/tumor-risk-details?appUserId=&wearUserId={englishId}&sign=1&nameEn=stomach_cancer_risk&typeSign=',
+            '子宫风险': 'https://app.iandun.com/report/tumor-risk-details?appUserId=&wearUserId={englishId}&sign=1&nameEn=uterus_cancer_risk&typeSign=',
+            '乳腺风险': 'https://app.iandun.com/report/tumor-risk-details?appUserId=&wearUserId={englishId}&sign=1&nameEn=breast_cancer_risk&typeSign='
+        };
+
+        // 切换标签页
+        function switchTab(index) {
+            const tabs = document.querySelectorAll('.nav-tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            tabs[index].classList.add('active');
+            contents[index].classList.add('active');
+
+            if (index === 1) {
+                renderUserList();
+            } else if (index === 3) {
+                renderStats();
+            }
+        }
+
+        // 表单提交
+        document.getElementById('userForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const user = {
+                id: Date.now(),
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                gender: document.getElementById('gender').value,
+                age: document.getElementById('age').value,
+                city: document.getElementById('city').value,
+                deviceNo: document.getElementById('deviceNo').value,
+                model: document.getElementById('model').value,
+                firstWear: document.getElementById('firstWear').value,
+                englishId: document.getElementById('englishId').value,
+                codeId: document.getElementById('codeId').value,
+                numberId: document.getElementById('numberId').value,
+                createTime: new Date().toLocaleString('zh-CN')
+            };
+
+            users.push(user);
+            localStorage.setItem('healthUsers', JSON.stringify(users));
+            
+            alert('✅ 用户信息保存成功！');
+            resetForm();
+            switchTab(1);
+        });
+
+        // 重置表单
+        function resetForm() {
+            document.getElementById('userForm').reset();
+            document.getElementById('userInfoInput').value = '';
+            document.getElementById('urlInput').value = '';
+            document.getElementById('userInfoResult').classList.remove('show');
+            document.getElementById('extractResult').classList.remove('show');
+        }
+
+        // 渲染用户列表
+        function renderUserList() {
+            const listContainer = document.getElementById('userList');
+            
+            if (users.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                        </svg>
+                        <h3>暂无用户数据</h3>
+                        <p>请先在"输入页"添加用户信息</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = users.map(user => `
+                <div class="user-card" onclick="showUserDetail(${user.id})">
+                    <h3>👤 ${user.name}</h3>
+                    <p>📱 ${user.phone}</p>
+                    <p>🎂 ${user.age}岁 | ${user.gender}</p>
+                    <p>📍 ${user.city}</p>
+                    <p>🔢 设备号: ${user.deviceNo}</p>
+                    <p style="font-size: 12px; margin-top: 10px; opacity: 0.8;">📅 创建时间: ${user.createTime}</p>
+                </div>
+            `).join('');
+        }
+
+        // 搜索过滤
+        function filterUsers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filteredUsers = users.filter(user => 
+                user.name.toLowerCase().includes(searchTerm) ||
+                user.phone.includes(searchTerm) ||
+                user.deviceNo.toLowerCase().includes(searchTerm)
+            );
+
+            const listContainer = document.getElementById('userList');
+            if (filteredUsers.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="empty-state">
+                        <h3>🔍 未找到匹配的用户</h3>
+                        <p>请尝试其他搜索关键词</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = filteredUsers.map(user => `
+                <div class="user-card" onclick="showUserDetail(${user.id})">
+                    <h3>👤 ${user.name}</h3>
+                    <p>📱 ${user.phone}</p>
+                    <p>🎂 ${user.age}岁 | ${user.gender}</p>
+                    <p>📍 ${user.city}</p>
+                    <p>🔢 设备号: ${user.deviceNo}</p>
+                    <p style="font-size: 12px; margin-top: 10px; opacity: 0.8;">📅 创建时间: ${user.createTime}</p>
+                </div>
+            `).join('');
+        }
+
+        // 显示用户详情
+        function showUserDetail(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+
+            currentDetailUser = user;
+            switchTab(2);
+
+            const detailContainer = document.getElementById('detailContent');
+            
+            // 替换URL中的占位符
+            function replaceUrl(url, date = null) {
+                let finalUrl = url
+                    .replace(/{englishId}/g, user.englishId)
+                    .replace(/{codeId}/g, user.codeId)
+                    .replace(/{numberId}/g, user.numberId);
+                
+                if (date) {
+                    finalUrl = finalUrl.replace(/{date}/g, date);
+                } else {
+                    // 默认使用今天的日期
+                    const today = new Date().toISOString().split('T')[0];
+                    finalUrl = finalUrl.replace(/{date}/g, today);
+                }
+                
+                return finalUrl;
+            }
+
+            // 获取今天的日期作为默认值
+            const today = new Date().toISOString().split('T')[0];
+
+            detailContainer.innerHTML = `
+                <div class="detail-card">
+                    <h2>👤 ${user.name} 的健康档案</h2>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <label>姓名</label>
+                            <div class="value">${user.name}</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>电话</label>
+                            <div class="value">${user.phone}</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>性别</label>
+                            <div class="value">${user.gender}</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>年龄</label>
+                            <div class="value">${user.age}岁</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>城市</label>
+                            <div class="value">${user.city}</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>设备号</label>
+                            <div class="value">${user.deviceNo}</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>型号</label>
+                            <div class="value">${user.model}</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>首次佩戴</label>
+                            <div class="value">${user.firstWear}</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>英文ID</label>
+                            <div class="value">${user.englishId}</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>编码ID</label>
+                            <div class="value">${user.codeId}</div>
+                        </div>
+                        <div class="detail-item">
+                            <label>数字ID</label>
+                            <div class="value">${user.numberId}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <h3>📊 健康监测链接</h3>
+                    <div class="health-links">
+                        ${Object.entries(healthLinks).map(([key, link]) => {
+                            if (link.hasDatePicker) {
+                                return `
+                                    <div class="health-link">
+                                        <h4>${link.name}</h4>
+                                        <div class="date-selector">
+                                            <label>📅 选择日期:</label>
+                                            <input type="date" id="dailyReportDate" value="${today}" max="${today}">
+                                            <button onclick="openDailyReport()">打开报告</button>
+                                        </div>
+                                        <div class="note">${link.note}</div>
+                                    </div>
+                                `;
+                            } else {
+                                return `
+                                    <div class="health-link">
+                                        <h4>${link.name}</h4>
+                                        <a href="${replaceUrl(link.url)}" target="_blank">🔗 打开链接</a>
+                                        <div class="note">${link.note}</div>
+                                    </div>
+                                `;
+                            }
+                        }).join('')}
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <h3>🎗️ 肿瘤风险监测</h3>
+                    <div class="health-links">
+                        ${Object.entries(tumorLinks).map(([name, url]) => `
+                            <div class="health-link">
+                                <h4>${name}</h4>
+                                <a href="${replaceUrl(url)}" target="_blank">🔗 打开链接</a>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="switchTab(1)">← 返回列表</button>
+                    <button class="btn btn-danger" onclick="deleteUser(${user.id})">🗑️ 删除用户</button>
+                </div>
+            `;
+        }
+
+        // 打开每日健康报告
+        function openDailyReport() {
+            const selectedDate = document.getElementById('dailyReportDate').value;
+            if (!selectedDate) {
+                alert('⚠️ 请选择日期！');
+                return;
+            }
+
+            const user = currentDetailUser;
+            if (!user) {
+                alert('❌ 用户信息丢失，请返回列表重新选择！');
+                return;
+            }
+
+            // 构建URL
+            const url = `https://app.iandun.com/health-report?wearUserId=${user.englishId}&date=${selectedDate}&nickNameId=${user.numberId}&appUserId=${user.codeId}&sign=1&timeType=0`;
+            
+            // 在新窗口打开
+            window.open(url, '_blank');
+        }
+
+        // 删除用户
+        function deleteUser(userId) {
+            if (!confirm('确定要删除该用户吗？此操作不可恢复！')) {
+                return;
+            }
+
+            users = users.filter(u => u.id !== userId);
+            localStorage.setItem('healthUsers', JSON.stringify(users));
+            alert('✅ 用户已删除');
+            switchTab(1);
+        }
+
+        // 渲染统计数据
+        function renderStats() {
+            const statsContainer = document.getElementById('statsContent');
+
+            if (users.length === 0) {
+                statsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <h3>📊 暂无统计数据</h3>
+                        <p>请先添加用户信息</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // 统计数据
+            const totalUsers = users.length;
+            const maleCount = users.filter(u => u.gender === '男').length;
+            const femaleCount = users.filter(u => u.gender === '女').length;
+            const avgAge = (users.reduce((sum, u) => sum + parseInt(u.age), 0) / totalUsers).toFixed(1);
+
+            // 城市分布
+            const cityStats = {};
+            users.forEach(u => {
+                cityStats[u.city] = (cityStats[u.city] || 0) + 1;
+            });
+
+            // 年龄段分布
+            const ageGroups = {
+                '0-18岁': 0,
+                '19-35岁': 0,
+                '36-50岁': 0,
+                '51-65岁': 0,
+                '65岁以上': 0
+            };
+
+            users.forEach(u => {
+                const age = parseInt(u.age);
+                if (age <= 18) ageGroups['0-18岁']++;
+                else if (age <= 35) ageGroups['19-35岁']++;
+                else if (age <= 50) ageGroups['36-50岁']++;
+                else if (age <= 65) ageGroups['51-65岁']++;
+                else ageGroups['65岁以上']++;
+            });
+
+            statsContainer.innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="label">总用户数</div>
+                        <div class="number">${totalUsers}</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">男性用户</div>
+                        <div class="number">${maleCount}</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">女性用户</div>
+                        <div class="number">${femaleCount}</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">平均年龄</div>
+                        <div class="number">${avgAge}</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>📍 城市分布</h3>
+                    ${Object.entries(cityStats).sort((a, b) => b[1] - a[1]).map(([city, count]) => `
+                        <div class="chart-bar">
+                            <div class="label">${city}</div>
+                            <div class="bar" style="width: ${(count / totalUsers * 100)}%"></div>
+                            <div class="value">${count}人</div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="chart-container">
+                    <h3>🎂 年龄段分布</h3>
+                    ${Object.entries(ageGroups).map(([group, count]) => `
+                        <div class="chart-bar">
+                            <div class="label">${group}</div>
+                            <div class="bar" style="width: ${totalUsers > 0 ? (count / totalUsers * 100) : 0}%"></div>
+                            <div class="value">${count}人</div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="chart-container">
+                    <h3>⚧ 性别比例</h3>
+                    <div style="display: flex; gap: 20px; justify-content: center; padding: 20px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 48px; color: #667eea; font-weight: bold;">${((maleCount / totalUsers) * 100).toFixed(1)}%</div>
+                            <div style="color: #495057; margin-top: 10px;">男性</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 48px; color: #764ba2; font-weight: bold;">${((femaleCount / totalUsers) * 100).toFixed(1)}%</div>
+                            <div style="color: #495057; margin-top: 10px;">女性</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 初始化
+        renderUserList();
+    </script>
+</body>
+</html>
